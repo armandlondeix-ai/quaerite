@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { historyDecks, todayCards, weekHistory } from "../data/cards";
 import { getDeckForHistoryDay, isSessionFinished } from "../lib/quiz";
+import AuthGuard from "../components/auth/AuthGuard";
 import EndView from "../components/quiz/EndView";
 import Navigation from "../components/quiz/Navigation";
 import ProgressHeader from "../components/quiz/ProgressHeader";
@@ -58,7 +60,8 @@ export default function HomePage() {
   }
 
   return (
-    <main className="stage">
+    <AuthGuard>
+      <main className="stage">
       <header className="top-bar">
         {!finished && (
           <ProgressHeader
@@ -68,6 +71,7 @@ export default function HomePage() {
             total={deck.length}
           />
         )}
+        <Link className="account-link" href="/login">Compte</Link>
       </header>
 
       <section className="deck-area" aria-live="polite">
@@ -100,6 +104,7 @@ export default function HomePage() {
       <aside className="testbar">
         <div className="warning">Mode test — ces 5 cartes forment la session d&apos;un jour.</div>
       </aside>
-    </main>
+      </main>
+    </AuthGuard>
   );
 }

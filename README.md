@@ -33,6 +33,20 @@ Installer les dépendances :
 npm install
 ```
 
+## Configurer Supabase
+
+1. Créer un projet sur [Supabase](https://supabase.com/).
+2. Copier `.env.example` vers `.env.local`.
+3. Renseigner l'URL du projet et la clé publishable Supabase dans `.env.local`.
+4. Ouvrir le SQL Editor Supabase et exécuter `supabase/migrations/001_initial_schema.sql`.
+5. Vérifier dans Supabase Auth que l'inscription par email est activée.
+
+Les pages `/login` permettent ensuite de créer un compte avec un nom, une
+adresse email et un mot de passe, ou de se connecter. Le mot de passe est
+géré par Supabase Auth et n'est jamais enregistré dans les tables de
+l'application. La page principale est protégée par `AuthGuard` : un visiteur
+sans session active est automatiquement redirigé vers `/login`.
+
 ## Lancer le projet en développement
 
 ```bash
@@ -122,3 +136,6 @@ npm run dev      # Serveur de développement
 npm run build    # Compilation de production
 npm start        # Serveur de production
 ```
+
+
+Base de donnée mdp : UQ!Z4eiyx2GM/CT
