@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useI18n } from "../components/i18n/I18nProvider";
+import Sidebar from "../components/navigation/Sidebar";
 import { historyDecks, todayCards, weekHistory } from "../data/cards";
 import { getDeckForHistoryDay, isSessionFinished } from "../lib/quiz";
 import AuthGuard from "../components/auth/AuthGuard";
@@ -16,6 +17,7 @@ export default function HomePage() {
   const [selected, setSelected] = useState(null);
   const [details, setDetails] = useState(false);
   const [historyDayIndex, setHistoryDayIndex] = useState(null);
+  const { t } = useI18n();
 
   const finished = isSessionFinished(current, deck.length);
   const card = deck[current];
@@ -61,6 +63,7 @@ export default function HomePage() {
 
   return (
     <AuthGuard>
+      <Sidebar />
       <main className="stage">
       <header className="top-bar">
         {!finished && (
@@ -71,7 +74,6 @@ export default function HomePage() {
             total={deck.length}
           />
         )}
-        <Link className="account-link" href="/login">Compte</Link>
       </header>
 
       <section className="deck-area" aria-live="polite">
@@ -102,7 +104,7 @@ export default function HomePage() {
       </section>
 
       <aside className="testbar">
-        <div className="warning">Mode test — ces 5 cartes forment la session d&apos;un jour.</div>
+        <div className="warning">{t.test}</div>
       </aside>
       </main>
     </AuthGuard>

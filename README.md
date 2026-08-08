@@ -14,6 +14,7 @@ Le projet est actuellement une application **Next.js + React**. Il est prévu po
 - Navigation entre les cartes
 - Historique de sessions précédentes
 - Interface responsive adaptée au mobile
+- Interface disponible en français, anglais, espagnol, chinois simplifié, hindi, arabe, portugais, russe, japonais et allemand
 
 ## Technologies
 
@@ -24,6 +25,15 @@ Le projet est actuellement une application **Next.js + React**. Il est prévu po
 - Node.js
 
 La future version connectée utilisera Supabase pour l'authentification, la base PostgreSQL et la synchronisation de l'historique entre le site et les applications mobiles.
+
+La langue de l'interface et le thème sont mémorisés dans le navigateur depuis
+la page `/settings`. Les questions et explications des cartes restent en
+français pour le moment ; leur traduction sera gérée dans les données des
+cartes lors d'une prochaine étape.
+
+Le PDF complet du Catéchisme est disponible depuis le bouton « Lire le
+Catéchisme » dans `/settings`. Il s'ouvre dans un nouvel onglet avec le
+lecteur PDF du navigateur.
 
 ## Installation
 
@@ -68,8 +78,18 @@ npm start
 quaerite/
 ├── app/
 │   ├── layout.jsx       # Mise en page globale et métadonnées
+│   ├── account/         # Compte et déconnexion
+│   ├── calendar/        # Calendrier des leçons
+│   ├── lesson/          # Aperçu d'une leçon
+│   ├── resources/       # Documents et Catéchisme
+│   ├── settings/        # Préférences d'affichage et de langue
+│   ├── login/           # Inscription et connexion
 │   └── page.jsx         # Orchestration de la session React
 ├── components/
+│   ├── auth/             # Garde de session et formulaire d'authentification
+│   ├── i18n/             # Traductions et choix de langue
+│   ├── navigation/       # Menu latéral
+│   ├── theme/            # Thème clair / sombre
 │   └── quiz/
 │       ├── EndView.jsx          # Écran de fin et historique
 │       ├── History.jsx          # Historique des sessions
@@ -82,6 +102,8 @@ quaerite/
 │   └── quiz.js           # Règles et fonctions de session
 ├── cards.js              # Données de démonstration actuelles
 ├── styles.css           # Styles globaux
+├── public/
+│   └── catechisme.pdf    # PDF consultable depuis les réglages
 ├── next.config.mjs      # Configuration Next.js
 ├── package.json         # Scripts et dépendances
 └── README.md            # Documentation du projet

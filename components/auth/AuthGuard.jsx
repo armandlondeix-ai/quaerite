@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
+import { useI18n } from "../i18n/I18nProvider";
 
 export default function AuthGuard({ children }) {
   const router = useRouter();
+  const { t } = useI18n();
   const [checking, setChecking] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
 
@@ -45,7 +47,7 @@ export default function AuthGuard({ children }) {
   if (checking || !authenticated) {
     return (
       <main className="auth-loading" aria-live="polite">
-        Vérification de la session…
+        {t.checking}
       </main>
     );
   }

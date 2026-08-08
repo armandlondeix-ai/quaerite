@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
+import { useI18n } from "../i18n/I18nProvider";
 
 export default function AuthForm() {
   const router = useRouter();
+  const { t } = useI18n();
   const [mode, setMode] = useState("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -18,7 +20,7 @@ export default function AuthForm() {
     setMessage("");
 
     if (!supabase) {
-      setMessage("Supabase n'est pas encore configuré. Ajoute les variables dans .env.local.");
+      setMessage(t.noConfig);
       return;
     }
 
@@ -39,7 +41,7 @@ export default function AuthForm() {
     }
 
     if (mode === "signup" && !result.data.session) {
-      setMessage("Compte créé. Consulte ton email pour confirmer l'inscription.");
+      setMessage(t.signupConfirmation);
       return;
     }
 
@@ -49,34 +51,33 @@ export default function AuthForm() {
 
   return (
     <form className="auth-form" onSubmit={submit}>
-      <h1>{mode === "login" ? "Se connecter" : "Créer un compte"}</h1>
-      <p className="auth-subtitle">Révise ton catéchisme et retrouve ta progression.</p>
+      <h1>{mode === "login" ? t.login : t.signup}</h1>
 
       {mode === "signup" && (
         <label>
-          Nom
+          {t.name}
           <input required value={name} onChange={(event) => setName(event.target.value)} />
         </label>
       )}
 
       <label>
-        Email
+        {t.email}
         <input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
       </label>
 
       <label>
-        Mot de passe
+        {t.password}
         <input type="password" minLength={6} required value={password} onChange={(event) => setPassword(event.target.value)} />
       </label>
 
       {message && <p className="auth-message" role="alert">{message}</p>}
 
       <button className="auth-submit" disabled={loading} type="submit">
-        {loading ? "Chargement…" : mode === "login" ? "Se connecter" : "S'inscrire"}
+        {loading ? t.loading : mode === "login" ? t.login : t.create}
       </button>
 
       <button className="auth-switch" onClick={() => setMode(mode === "login" ? "signup" : "login")} type="button">
-        {mode === "login" ? "Créer un compte" : "J'ai déjà un compte"}
+        {mode === "login" ? t.signup : t.existing}
       </button>
     </form>
   );

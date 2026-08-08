@@ -1,4 +1,6 @@
 import "../styles.css";
+import { ThemeProvider } from "../components/theme/ThemeProvider";
+import { I18nProvider } from "../components/i18n/I18nProvider";
 
 export const metadata = {
   title: "Quaerite!",
@@ -8,7 +10,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
-      <body>{children}</body>
+      <body><I18nProvider><ThemeProvider>{children}</ThemeProvider></I18nProvider></body>
     </html>
   );
 }

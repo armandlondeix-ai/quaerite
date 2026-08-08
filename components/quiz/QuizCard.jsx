@@ -1,3 +1,5 @@
+import { useI18n } from "../i18n/I18nProvider";
+
 function Choice({ text, index, card, selected, locked, onSelect }) {
   const correct = index === card.correct;
   const wrong = selected === index && !correct;
@@ -16,6 +18,7 @@ function Choice({ text, index, card, selected, locked, onSelect }) {
 }
 
 export default function QuizCard({ card, selected, details, readOnly, onSelect, onToggleDetails }) {
+  const { t } = useI18n();
   const locked = readOnly || selected !== null;
 
   return (
@@ -53,7 +56,7 @@ export default function QuizCard({ card, selected, details, readOnly, onSelect, 
           <div className="exp-text">{card.explanation}</div>
           <div className="deepen">
             <button className="deepen-toggle" onClick={onToggleDetails} type="button">
-              <span className="glyph">{details ? "−" : "+"}</span><span>Détails</span>
+              <span className="glyph">{details ? "−" : "+"}</span><span>{t.details}</span>
             </button>
             {details && <div className="deepen-body show">{card.more}</div>}
           </div>
