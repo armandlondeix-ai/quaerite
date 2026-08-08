@@ -136,6 +136,3 @@ npm run dev      # Serveur de développement
 npm run build    # Compilation de production
 npm start        # Serveur de production
 ```
-
-
-Base de donnée mdp : UQ!Z4eiyx2GM/CT
